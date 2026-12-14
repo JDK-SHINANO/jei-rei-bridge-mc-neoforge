@@ -1,0 +1,18 @@
+# Gradle / build output
+.gradle/
+build/
+
+# Local compile-time jars (third-party and Minecraft/NeoForge artifacts)
+libs/
+libs-dev/
+
+# Local test harness and distribution packages
+test-server/
+test-client/
+dist-client/
+
+# IDE / logs
+.idea/
+*.iml
+.vscode/
+*.log

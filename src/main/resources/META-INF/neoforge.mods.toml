@@ -1,0 +1,46 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+issueTrackerURL = "https://github.com/JDK-SHINANO/jei-rei-bridge-mc-neoforge/issues"
+license = "GPL-3.0-only"
+
+[[mods]]
+modId = "jeireibridge"
+version = "${version}"
+displayName = "JEI-REI Bridge"
+authors = "shinano"
+description = '''
+Bridges JEI recipe registrations into Roughly Enough Items.
+Client-side active: install JEI and REI on the client. The mod is inert on dedicated servers and is not required there.
+'''
+displayTest = "IGNORE_ALL_VERSION"
+
+[[mixins]]
+config = "jeireibridge.mixins.json"
+
+[[dependencies.jeireibridge]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.jeireibridge]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.21.2)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.jeireibridge]]
+modId = "jei"
+type = "optional"
+versionRange = "[19.42,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.jeireibridge]]
+modId = "roughlyenoughitems"
+type = "optional"
+versionRange = "[16,)"
+ordering = "NONE"
+side = "CLIENT"

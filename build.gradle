@@ -1,0 +1,55 @@
+plugins {
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+// No remote repositories are used: the compile classpath is fully local.
+//   libs/     - JEI, REI, Architectury, Cloth Config (from the modpack instance)
+//   libs-dev/ - Minecraft 1.21.1 + NeoForge 21.1.248 compile artifacts and their
+//               minimal compile-time libraries (from the modpack instance libraries)
+dependencies {
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    compileOnly fileTree(dir: 'libs-dev', include: ['*.jar'])
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'version': project.version
+    }
+}
+
+def targetJavaVersion = 21
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = targetJavaVersion
+    // Mixin refmaps are not needed on NeoForge 1.21.1 (Mojang mappings at runtime).
+    options.compilerArgs += ['-proc:none']
+}
+
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                'Specification-Title'    : 'jei-rei-bridge',
+                'Specification-Vendor'   : 'shinano',
+                'Specification-Version'  : '1',
+                'Implementation-Title'   : project.name,
+                'Implementation-Version' : project.version,
+                'Implementation-Vendor'  : 'shinano'
+        ])
+    }
+}
