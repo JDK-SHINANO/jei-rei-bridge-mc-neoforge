@@ -69,7 +69,7 @@ JEI 固定为 **19.43.0.398**。整合包内 `create-aeronautics-bundled` 内嵌
 jei-rei-bridge/
 ├── README.md                    中文说明
 ├── README.en.md                 英文说明
-├── LICENSE                      GPL-3.0 全文
+├── LICENSE                      MIT 全文
 ├── .gitignore
 ├── build.gradle                 离线构建脚本（仅 java 插件 + 本地 jar）
 ├── settings.gradle
@@ -122,4 +122,4 @@ jei-rei-bridge/
 
 ## 许可
 
-本项目以 GNU General Public License v3.0（GPL-3.0-only）发布，全文见 [LICENSE](LICENSE)。可自由使用、修改与再分发；衍生作品须同样以 GPL-3.0 开源并保留版权与许可声明。
+本项目以 MIT 许可证发布，全文见 [LICENSE](LICENSE)。可自由使用、修改、分发与再授权，须保留版权与许可声明。

@@ -69,7 +69,7 @@ Output: `build/libs/jei-rei-bridge-0.1.0.jar`.
 jei-rei-bridge/
 ├── README.md                    Chinese documentation
 ├── README.en.md                 English documentation
-├── LICENSE                      full GPL-3.0 text
+├── LICENSE                      full MIT license text
 ├── .gitignore
 ├── build.gradle                 offline build script (java plugin + local jars)
 ├── settings.gradle
@@ -122,4 +122,4 @@ Verified only in this modpack environment (Minecraft 1.21.1 / NeoForge 21.1.248 
 
 ## License
 
-Released under the GNU General Public License v3.0 (GPL-3.0-only); full text in [LICENSE](LICENSE). You may use, modify, and redistribute it; derivative works must also be released under GPL-3.0 with copyright and license notices preserved.
+Released under the MIT License; full text in [LICENSE](LICENSE). You may use, modify, distribute, and sublicense it, provided the copyright and permission notice are preserved.
